@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Volleyball form coach</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Film one volleyball rep, see your skeleton and get your three fixes. Everything runs on your own device.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Form coach"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="hero"><div class="wrap heroin">
+ <div class="intro"><h1>Volleyball form coach</h1>
+ <p>Film one rep. See your skeleton, your angles against elite players, and what pros and coaches say to fix first.</p>
+ <div class="chips" id="skills" role="group" aria-label="Skill"></div>
+ <label class="btn main" for="file" id="pickLabel">Choose a video</label><input type="file" id="file" accept="video/*" class="vh">
+ <p class="small">Your video stays on this device. Nothing is uploaded.</p><p class="small" id="get" hidden></p></div>
+ <svg id="fig" viewBox="0 0 400 420" role="img" aria-label="Reference position"></svg>
+</div></header>
+<main>
+<section class="wrap" id="setup" hidden>
+ <h2>Find the moment</h2><p id="findHelp"></p>
+ <div class="stage"><canvas id="pick"></canvas><video id="vid" muted playsinline preload="auto"></video></div>
+ <input type="range" id="seek" min="0" max="1000" value="400" aria-label="Position in the video">
+ <div class="row steps"><button id="b1" class="btn">Back a bit</button><button id="b2" class="btn">Forward a bit</button></div>
+ <p id="who" class="small" aria-live="polite"></p>
+ <div class="opts">
+  <label>Hitting hand<select id="hand"><option value="R">Right</option><option value="L">Left</option></select></label>
+  <label>Compare with<select id="group"><option value="men">Elite men</option><option value="women">Elite women</option></select></label>
+  <label>Video speed<select id="slow"><option value="1">Normal</option><option value="2">2× slow motion</option><option value="4">4× slow motion</option><option value="8">8× slow motion</option></select></label>
+ </div>
+ <button id="go" class="btn main">Analyze my form</button>
+ <div id="prog" hidden><div class="bar"><i id="pbar"></i></div><p id="ptext" aria-live="polite"></p></div>
+</section>
+<section id="result" hidden><div class="wrap">
+ <div class="cols"><div class="replay">
+   <div class="stage"><canvas id="view"></canvas></div>
+   <input type="range" id="scrub" min="0" value="0" aria-label="Replay position">
+   <div class="row"><button id="play" class="btn">Play slowly</button><button id="fixc" class="btn">This frame is contact</button></div>
+   <div class="chips" id="moments"></div></div>
+  <div class="verdict"><div id="scorebox"></div><div id="fixes"></div></div></div>
+ <div id="pros"></div>
+ <div id="review"></div>
+ <h2>Every measurement</h2><div id="all"></div>
+ <p class="small" id="limits"></p>
+ <div id="report"></div><div id="also"></div></div>
+</section>
+<section class="wrap" id="hist" hidden><h2>Your attempts</h2><div id="hlist"></div></section>
+<section class="lib"><div class="wrap"><h2>The catalogue</h2><p id="libsum"></p>
+ <div class="filters"><input id="q" type="search" placeholder="Search players, coaches, topics" aria-label="Search the catalogue">
+ <select id="fs" aria-label="Skill"></select><select id="fk" aria-label="Type"><option value="">All types</option><option value="cue">Coaching cues</option><option value="pro">Pro and Olympic video</option><option value="college">College video</option><option value="teach">Coach tutorials</option><option value="beginner">Beginner lessons</option><option value="study">Form studies</option></select></div>
+ <div id="list"></div><button id="more" class="btn">Show more</button></div></section>
+</main>
+<dialog id="story" aria-label="Your report"></dialog>
+<script type="module" src="app.js"></script><script src="install.js"></script></body></html>
